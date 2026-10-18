@@ -1,0 +1,143 @@
+# Sveltia CMS config for the editor at /admin.
+# Every save is a commit to main on GitHub, which triggers a Vercel redeploy.
+# Docs: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: StudentInTW/portfolio
+  branch: main
+  # Sign in with a GitHub personal access token; no OAuth server needed.
+  auth_methods: [token]
+
+media_folder: public/certificates
+public_folder: /certificates
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2400
+          height: 2400
+
+output:
+  # Leave out empty optional fields instead of writing "" or null,
+  # so the JSON keeps matching the Project / Certificate types.
+  omit_empty_optional_fields: true
+
+collections:
+  # Mirrors the Project type in src/components/Projects.tsx
+  - name: projects
+    label: Projects
+    files:
+      - name: projects
+        label: Projects
+        file: src/data/projects.json
+        format: json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            root: true
+            add_to_top: true
+            collapsed: true
+            summary: "{{title}} · {{subtitle}}"
+            fields:
+              - name: id
+                label: ID
+                widget: string
+                hint: Unique short name, lowercase with dashes, e.g. my-new-project
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only']
+              - { name: title, label: Title, widget: string }
+              - { name: subtitle, label: Subtitle, widget: string }
+              - { name: description, label: Description, widget: text }
+              - name: tags
+                label: Tags
+                label_singular: Tag
+                widget: list
+              - { name: github, label: GitHub / code link, widget: string, required: false }
+              - { name: demo, label: Demo link, widget: string, required: false }
+              - name: featured
+                label: Featured
+                widget: boolean
+                required: false
+                default: false
+              - name: status
+                label: Status
+                widget: select
+                required: false
+                hint: Pick "Ongoing" to show the Ongoing badge; leave empty for finished projects
+                options:
+                  - { label: Ongoing, value: ongoing }
+              # Only gradients already used in projects.json, so Tailwind generates the classes.
+              - name: gradient
+                label: Card color
+                widget: select
+                default: from-cyan-500 to-blue-500
+                options:
+                  - { label: Cyan → Blue, value: from-cyan-500 to-blue-500 }
+                  - { label: Teal → Cyan, value: from-teal-500 to-cyan-500 }
+                  - { label: Sky → Indigo, value: from-sky-500 to-indigo-500 }
+                  - { label: Blue → Indigo, value: from-blue-500 to-indigo-500 }
+                  - { label: Indigo → Purple, value: from-indigo-500 to-purple-500 }
+                  - { label: Violet → Fuchsia, value: from-violet-500 to-fuchsia-500 }
+                  - { label: Purple → Pink, value: from-purple-500 to-pink-500 }
+                  - { label: Pink → Rose, value: from-pink-500 to-rose-400 }
+                  - { label: Orange → Rose, value: from-orange-500 to-rose-500 }
+                  - { label: Red → Orange, value: from-red-500 to-orange-500 }
+                  - { label: Yellow → Amber, value: from-yellow-500 to-amber-500 }
+                  - { label: Lime → Green, value: from-lime-500 to-green-500 }
+                  - { label: Green → Emerald, value: from-green-500 to-emerald-500 }
+
+  # Mirrors the Certificate type in src/components/Certificates.tsx
+  - name: certificates
+    label: Certificates & Awards
+    files:
+      - name: certificates
+        label: Certificates & Awards
+        file: src/data/certificates.json
+        format: json
+        fields:
+          - name: certificates
+            label: Certificates
+            label_singular: Certificate
+            widget: list
+            root: true
+            add_to_top: true
+            collapsed: true
+            summary: "{{title}} ({{date}})"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: issuer, label: Issuer, widget: string }
+              - name: date
+                label: Date
+                widget: string
+                hint: Shown as typed, e.g. 2026/8/31 or 2025
+              - name: type
+                label: Type
+                widget: select
+                default: achievement
+                options:
+                  - { label: Achievement / Award, value: achievement }
+                  - { label: Certification, value: certification }
+                  - { label: Course, value: course }
+                  - { label: Language, value: language }
+              # Keys of colorClasses in Certificates.tsx
+              - name: color
+                label: Color
+                widget: select
+                default: cyan
+                options: [cyan, purple, green, blue, yellow, pink, orange, rose]
+              - { name: description, label: Description, widget: text }
+              - name: files
+                label: Images
+                label_singular: Image
+                widget: list
+                min: 1
+                summary: "{{label}}"
+                fields:
+                  - { name: label, label: Label, widget: string, default: Certificate }
+                  - { name: src, label: Image, widget: image }
