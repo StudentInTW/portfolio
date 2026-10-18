@@ -1,13 +1,32 @@
 [
   {
-    "id": "deep-learning-labs",
-    "title": "Deep Learning Labs",
-    "subtitle": "Segmentation · Reinforcement Learning · Diffusion",
-    "description": "PyTorch implementations of UNet segmentation, DQN agents for Atari Pong (Double DQN, PER, n-step return), and a conditional DDPM with classifier-free guidance reaching 90.5% evaluator accuracy.",
-    "tags": ["PyTorch", "UNet", "DQN", "DDPM", "Reinforcement Learning", "Diffusion Models"],
-    "github": "https://github.com/StudentInTW/deep-learning-labs",
+    "id": "conditional-ddpm",
+    "title": "Conditional DDPM Image Generation",
+    "subtitle": "Diffusion Models",
+    "description": "Diffusion model built from scratch that generates multi-object scenes from labels, reaching 90.5% accuracy with classifier-free guidance.",
+    "tags": ["PyTorch", "DDPM", "Classifier-Free Guidance", "U-Net", "Generative Models"],
+    "github": "https://github.com/StudentInTW/Conditional-DDPM-for-Multi-Object-Image-Generation",
     "featured": true,
     "gradient": "from-orange-500 to-rose-500"
+  },
+  {
+    "id": "dqn-atari-pong",
+    "title": "DQN for Atari Pong",
+    "subtitle": "Deep Reinforcement Learning",
+    "description": "DQN with Double DQN, PER and 3-step return, trained on raw Atari frames. Averaged 481 on CartPole and 16.4 on Pong over 20 seeds.",
+    "tags": ["PyTorch", "DQN", "Double DQN", "PER", "Reinforcement Learning", "Weights & Biases"],
+    "github": "https://github.com/StudentInTW/DQN-with-Double-DQN-and-PER-for-Atari-Pong",
+    "featured": true,
+    "gradient": "from-blue-500 to-indigo-500"
+  },
+  {
+    "id": "unet-pet-segmentation",
+    "title": "U-Net Pet Segmentation",
+    "subtitle": "Semantic Segmentation",
+    "description": "UNet and ResNet34-UNet built without high-level APIs for pet segmentation on Oxford-IIIT Pet, reaching 0.91 Dice on Kaggle.",
+    "tags": ["PyTorch", "UNet", "ResNet34", "Semantic Segmentation", "Computer Vision"],
+    "github": "https://github.com/StudentInTW/u-net-and-ResNet34-for-animal-recognition",
+    "gradient": "from-teal-500 to-cyan-500"
   },
   {
     "id": "infant-monitoring",
