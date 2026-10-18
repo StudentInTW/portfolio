@@ -8,118 +8,36 @@ import {
   CodeBracketIcon,
   PlayIcon,
 } from "@heroicons/react/24/outline";
+import projectData from "@/data/projects.json";
 
-const projects = [
-  {
-    id: 1,
-    title: "English Reading Assistant",
-    subtitle: "Chrome Extension + LLM",
-    description:
-      "A Chrome extension-based English reading assistant that combines LLM to provide real-time text explanation, semantic understanding, concept maps, and review features to enhance reading comprehension and long-term learning.",
-    tags: [
-      "Chrome API",
-      "Node.js",
-      "Express",
-      "GPT-3.5",
-      "D3.js",
-      "Mermaid.js",
-    ],
-    github: "https://github.com/StudentInTW/Graduation_Project",
-    demo: "https://drive.google.com/file/d/1DngkC6-vmdStnIrJnTwNPgyraGmIlJ0B/view",
-    featured: true,
-    gradient: "from-cyan-500 to-blue-500",
-  },
-  {
-    id: 2,
-    title: "nnU-Net Medical Imaging",
-    subtitle: "Deep Learning Research",
-    description:
-      "Trained nnU-Net model for automatic aortic valve recognition and segmentation, achieving an excellent 0.84 Dice Score. A research project in medical imaging.",
-    tags: ["Python", "PyTorch", "nnU-Net", "Medical Imaging", "Deep Learning"],
-    github:
-      "https://colab.research.google.com/drive/1_NBkqZRDBQelIKf2Mn561T7nbTZPwFDn?usp=sharing",
-    featured: true,
-    gradient: "from-purple-500 to-pink-500",
-  },
-  {
-    id: 3,
-    title: "Chess Information Portal",
-    subtitle: "Web Application",
-    description:
-      "A chess information website providing chess-related knowledge and resources.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    demo: "https://2023-chess-information.netlify.app/",
-    gradient: "from-green-500 to-emerald-500",
-  },
-  {
-    id: 4,
-    title: "Japan Traveling Guide",
-    subtitle: "Web Application",
-    description:
-      "A Japan travel information website with travel guides and tips.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    demo: "https://japan-traveling-2023.netlify.app/",
-    gradient: "from-red-500 to-orange-500",
-  },
-  {
-    id: 5,
-    title: "GPA Calculator",
-    subtitle: "Utility Tool",
-    description:
-      "A GPA calculator tool for students to easily calculate semester grades.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    demo: "https://gpa-calculator-2023.netlify.app/",
-    gradient: "from-yellow-500 to-amber-500",
-  },
-  {
-    id: 6,
-    title: "Snake Game",
-    subtitle: "Browser Game",
-    description: "A web-based classic Snake game built with pure JavaScript.",
-    tags: ["HTML", "Canvas", "JavaScript"],
-    demo: "https://snakegame-2023.netlify.app/",
-    gradient: "from-lime-500 to-green-500",
-  },
-  {
-    id: 7,
-    title: "Breakout Clone",
-    subtitle: "Browser Game",
-    description: "A web-based remake of the classic Breakout arcade game.",
-    tags: ["HTML", "Canvas", "JavaScript"],
-    demo: "https://breakout-clone-game.netlify.app/",
-    gradient: "from-indigo-500 to-purple-500",
-  },
-  {
-    id: 8,
-    title: "Full-Stack Web App",
-    subtitle: "MERN Stack Application",
-    description:
-      "A complete full-stack web application demonstrating full-stack development skills.",
-    tags: ["MongoDB", "Express", "React", "Node.js"],
-    demo: "https://frontend-2w5w.onrender.com/",
-    featured: true,
-    gradient: "from-teal-500 to-cyan-500",
-  },
-  {
-    id: 9,
-    title: "Mega Tic-Tac-Toe",
-    subtitle: "C++ Console Game",
-    description:
-      "A strategic 3x3 grid game where each cell is another 3x3 Tic-Tac-Toe board. Win small boards to claim positions in the big grid. First to connect a line on the big grid wins!",
-    tags: ["C++", "Console", "Game Development", "Algorithm"],
-    github:
-      "https://github.com/StudentInTW/CPlusPlus/blob/main/Project3.c%2B%2B",
-    gradient: "from-blue-500 to-indigo-500",
-  },
-];
+// Project data lives in src/data/projects.json.
+// Set "status": "ongoing" to show the Ongoing badge, "featured": true for the Featured badge.
+type Project = {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  github?: string;
+  demo?: string;
+  featured?: boolean;
+  status?: string;
+  gradient: string;
+};
+
+const projects: Project[] = projectData;
 
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [filter, setFilter] = useState<"all" | "featured">("all");
+  const [filter, setFilter] = useState<"all" | "featured" | "ongoing">("all");
 
   const filteredProjects =
-    filter === "featured" ? projects.filter((p) => p.featured) : projects;
+    filter === "featured"
+      ? projects.filter((p) => p.featured)
+      : filter === "ongoing"
+        ? projects.filter((p) => p.status === "ongoing")
+        : projects;
 
   return (
     <section id="projects" className="relative py-24 md:py-32">
@@ -147,31 +65,28 @@ export default function Projects() {
           </p>
 
           {/* Filter Buttons */}
-          <div className="flex items-center justify-center gap-4 mb-10">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setFilter("all")}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-                filter === "all"
-                  ? "bg-gradient-to-r from-cyan-500 to-purple-500 text-white"
-                  : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
-              }`}
-            >
-              All Projects
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setFilter("featured")}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-                filter === "featured"
-                  ? "bg-gradient-to-r from-cyan-500 to-purple-500 text-white"
-                  : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
-              }`}
-            >
-              Featured
-            </motion.button>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-10">
+            {(
+              [
+                { key: "all", label: "All Projects" },
+                { key: "featured", label: "Featured" },
+                { key: "ongoing", label: "Ongoing" },
+              ] as const
+            ).map(({ key, label }) => (
+              <motion.button
+                key={key}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setFilter(key)}
+                className={`px-5 sm:px-6 py-2 rounded-full text-sm font-medium transition-all ${
+                  filter === key
+                    ? "bg-gradient-to-r from-cyan-500 to-purple-500 text-white"
+                    : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
+                }`}
+              >
+                {label}
+              </motion.button>
+            ))}
           </div>
         </motion.div>
 
@@ -191,18 +106,35 @@ export default function Projects() {
               {/* Gradient Top Bar */}
               <div className={`h-1 bg-gradient-to-r ${project.gradient}`} />
 
-              {/* Featured Badge */}
-              {project.featured && (
-                <div className="absolute top-4 right-4 z-10">
-                  <span className="px-3 py-1 text-xs font-medium rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 text-white">
-                    Featured
-                  </span>
+              {/* Badges */}
+              {(project.featured || project.status === "ongoing") && (
+                <div className="absolute top-4 right-4 z-10 flex items-center gap-2">
+                  {project.status === "ongoing" && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <span className="relative flex h-2 w-2">
+                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                      </span>
+                      Ongoing
+                    </span>
+                  )}
+                  {project.featured && (
+                    <span className="px-3 py-1 text-xs font-medium rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 text-white">
+                      Featured
+                    </span>
+                  )}
                 </div>
               )}
 
               <div className="px-10 py-8">
                 {/* Header */}
-                <div className="mb-5">
+                <div
+                  className={`mb-5 ${
+                    project.featured || project.status === "ongoing"
+                      ? "pt-4"
+                      : ""
+                  }`}
+                >
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
                     {project.title}
                   </h3>

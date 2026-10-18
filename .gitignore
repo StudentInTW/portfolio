@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local coursework source files (published separately as the deep-learning-labs repo)
+/deep learning/

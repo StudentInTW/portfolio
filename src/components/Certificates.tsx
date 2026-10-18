@@ -10,70 +10,28 @@ import {
   EyeIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+// Certificate data lives in src/data/certificates.json.
+// Files go in public/certificates/ and are referenced as "/certificates/<name>".
+import certificateData from "@/data/certificates.json";
 
-const certificates = [
-  {
-    title: "TOEIC 845",
-    issuer: "ETS",
-    date: "2023/8/27",
-    type: "language",
-    icon: AcademicCapIcon,
-    color: "cyan",
-    description: "English Proficiency Certification",
-    // Certificate file path - place files in public/certificates/ folder
-    certificateFile: "/certificates/toeic.png",
-  },
-  {
-    title: "Full-Stack Web Development Certificate",
-    issuer: "Udemy - Wilson Ren",
-    date: "2023",
-    type: "course",
-    icon: DocumentCheckIcon,
-    color: "purple",
-    description: "Complete Full-Stack Development Course Certification",
-    certificateFile: "/certificates/udemy-fullstack.png",
-  },
-  {
-    title: "Deep Learning Fundamentals",
-    issuer: "NVIDIA Deep Learning Institute",
-    date: "2021/8/20",
-    type: "certification",
-    icon: DocumentCheckIcon,
-    color: "green",
-    description: "Deep Learning Core Technology Certification",
-    certificateFile: "/certificates/nvidia-dli.png",
-  },
-  {
-    title: "AI Industry Talent Program",
-    issuer: "Ministry of Economic Affairs",
-    date: "2021",
-    type: "course",
-    icon: DocumentCheckIcon,
-    color: "blue",
-    description: "Online Course Completion Digital Certificate",
-    certificateFile: "/certificates/moea-ai.png",
-  },
-  {
-    title: "Yunlin Innovation & Entrepreneurship Camp - 1st Place 🏆",
-    issuer: "Yunlin County Government",
-    date: "2025",
-    type: "achievement",
-    icon: TrophyIcon,
-    color: "yellow",
-    description: "Corporate Challenge Pitch Competition Winner",
-    certificateFile: "/certificates/yunlin-first-place.png",
-  },
-  {
-    title: "Introduction to Data Science - Honorable Mention",
-    issuer: "NCKU - Prof. Cheng-Te Li",
-    date: "2024",
-    type: "achievement",
-    icon: TrophyIcon,
-    color: "pink",
-    description: "A General Model for Binary Classification",
-    certificateFile: "/certificates/ncku-ds.png",
-  },
-];
+type Certificate = {
+  title: string;
+  issuer: string;
+  date: string;
+  type: string;
+  color: string;
+  description: string;
+  files: { label: string; src: string }[];
+};
+
+const certificates: Certificate[] = certificateData;
+
+const typeIcons: Record<string, typeof DocumentCheckIcon> = {
+  language: AcademicCapIcon,
+  achievement: TrophyIcon,
+};
+
+const iconFor = (type: string) => typeIcons[type] ?? DocumentCheckIcon;
 
 const colorClasses: Record<
   string,
@@ -115,6 +73,18 @@ const colorClasses: Record<
     text: "text-pink-400",
     icon: "text-pink-400",
   },
+  orange: {
+    bg: "bg-orange-500/10",
+    border: "border-orange-500/20",
+    text: "text-orange-400",
+    icon: "text-orange-400",
+  },
+  rose: {
+    bg: "bg-rose-500/10",
+    border: "border-rose-500/20",
+    text: "text-rose-400",
+    icon: "text-rose-400",
+  },
 };
 
 // Certificate Preview Modal Component
@@ -125,11 +95,14 @@ function CertificateModal({
 }: {
   isOpen: boolean;
   onClose: () => void;
-  certificate: (typeof certificates)[0] | null;
+  certificate: Certificate | null;
 }) {
+  const [fileIndex, setFileIndex] = useState(0);
+
   if (!certificate) return null;
 
-  const isPDF = certificate.certificateFile?.endsWith(".pdf");
+  const file = certificate.files[fileIndex] ?? certificate.files[0];
+  const isPDF = file?.src.endsWith(".pdf");
 
   return (
     <AnimatePresence>
@@ -169,21 +142,41 @@ function CertificateModal({
               </button>
             </div>
 
+            {/* File Tabs (when a certificate has more than one file) */}
+            {certificate.files.length > 1 && (
+              <div className="flex flex-wrap gap-2 px-4 pt-4">
+                {certificate.files.map((f, i) => (
+                  <button
+                    key={f.src}
+                    onClick={() => setFileIndex(i)}
+                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                      f.src === file.src
+                        ? "bg-gradient-to-r from-cyan-500 to-purple-500 text-white"
+                        : "bg-white/5 text-gray-400 hover:text-white border border-white/10"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {/* Content */}
-            <div className="p-4 overflow-auto max-h-[calc(90vh-80px)]">
+            <div className="p-4 overflow-auto max-h-[calc(90vh-140px)]">
               {isPDF ? (
                 // PDF Display
                 <iframe
-                  src={certificate.certificateFile}
+                  key={file.src}
+                  src={file.src}
                   className="w-full h-[70vh] rounded-lg"
                   title={certificate.title}
                 />
               ) : (
                 // Image Display
-                <div className="flex items-center justify-center">
+                <div key={file.src} className="flex items-center justify-center">
                   <img
-                    src={certificate.certificateFile}
-                    alt={certificate.title}
+                    src={file.src}
+                    alt={`${certificate.title} - ${file.label}`}
                     className="max-w-full max-h-[70vh] object-contain rounded-lg"
                     onError={(e) => {
                       // Show default message if image fails to load
@@ -207,7 +200,7 @@ function CertificateModal({
             {/* Footer */}
             <div className="flex items-center justify-end gap-3 p-4 border-t border-white/10">
               <a
-                href={certificate.certificateFile}
+                href={file.src}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-purple-500 text-white text-sm font-medium hover:shadow-lg hover:shadow-cyan-500/25 transition-shadow"
@@ -231,12 +224,11 @@ function CertificateModal({
 export default function Certificates() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [selectedCertificate, setSelectedCertificate] = useState<
-    (typeof certificates)[0] | null
-  >(null);
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<Certificate | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal = (cert: (typeof certificates)[0]) => {
+  const openModal = (cert: Certificate) => {
     setSelectedCertificate(cert);
     setIsModalOpen(true);
   };
@@ -278,7 +270,8 @@ export default function Certificates() {
 
             <div className="space-y-8">
               {certificates.map((cert, index) => {
-                const colors = colorClasses[cert.color];
+                const colors = colorClasses[cert.color] ?? colorClasses.cyan;
+                const Icon = iconFor(cert.type);
                 const isEven = index % 2 === 0;
 
                 return (
@@ -313,7 +306,7 @@ export default function Certificates() {
                           <div
                             className={`p-3 rounded-xl ${colors.bg} border ${colors.border}`}
                           >
-                            <cert.icon className={`w-6 h-6 ${colors.icon}`} />
+                            <Icon className={`w-6 h-6 ${colors.icon}`} />
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
@@ -346,7 +339,9 @@ export default function Certificates() {
                               className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg ${colors.bg} border ${colors.border} ${colors.text} text-sm font-medium hover:bg-white/10 transition-colors`}
                             >
                               <EyeIcon className="w-4 h-4" />
-                              View Certificate
+                              {cert.files.length > 1
+                                ? `View Certificates (${cert.files.length})`
+                                : "View Certificate"}
                             </motion.button>
                           </div>
                         </div>
@@ -373,6 +368,7 @@ export default function Certificates() {
 
       {/* Certificate Modal */}
       <CertificateModal
+        key={selectedCertificate?.title}
         isOpen={isModalOpen}
         onClose={closeModal}
         certificate={selectedCertificate}

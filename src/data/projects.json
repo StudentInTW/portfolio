@@ -1,0 +1,124 @@
+[
+  {
+    "id": "deep-learning-labs",
+    "title": "Deep Learning Labs",
+    "subtitle": "Segmentation · Reinforcement Learning · Diffusion",
+    "description": "PyTorch implementations of UNet segmentation, DQN agents for Atari Pong (Double DQN, PER, n-step return), and a conditional DDPM with classifier-free guidance reaching 90.5% evaluator accuracy.",
+    "tags": ["PyTorch", "UNet", "DQN", "DDPM", "Reinforcement Learning", "Diffusion Models"],
+    "github": "https://github.com/StudentInTW/deep-learning-labs",
+    "featured": true,
+    "gradient": "from-orange-500 to-rose-500"
+  },
+  {
+    "id": "infant-monitoring",
+    "title": "Infant Monitoring System",
+    "subtitle": "AI for Postpartum Care Centers",
+    "description": "An AI-assisted monitoring system that helps postpartum care center staff keep track of newborns and flag abnormal situations early.",
+    "tags": ["AI", "Healthcare", "Monitoring System"],
+    "status": "ongoing",
+    "gradient": "from-pink-500 to-rose-400"
+  },
+  {
+    "id": "semiconductor-ai",
+    "title": "AI Adoption in Semiconductor Manufacturing",
+    "subtitle": "Industrial AI",
+    "description": "Bringing AI into semiconductor manufacturing workflows to improve efficiency and decision-making on the production line.",
+    "tags": ["AI", "Semiconductor", "Smart Manufacturing"],
+    "status": "ongoing",
+    "gradient": "from-sky-500 to-indigo-500"
+  },
+  {
+    "id": "quantiphy-challenge",
+    "title": "QuantiPhy Challenge",
+    "subtitle": "NeurIPS 2026 Competition Track",
+    "description": "Building vision-language models that estimate physical quantities such as size, velocity and acceleration directly from video.",
+    "tags": ["Vision-Language Models", "Physical Reasoning", "Video Understanding"],
+    "status": "ongoing",
+    "gradient": "from-violet-500 to-fuchsia-500"
+  },
+  {
+    "id": "english-reading-assistant",
+    "title": "English Reading Assistant",
+    "subtitle": "Chrome Extension + LLM",
+    "description": "A Chrome extension-based English reading assistant that combines LLM to provide real-time text explanation, semantic understanding, concept maps, and review features to enhance reading comprehension and long-term learning.",
+    "tags": ["Chrome API", "Node.js", "Express", "GPT-3.5", "D3.js", "Mermaid.js"],
+    "github": "https://github.com/StudentInTW/Graduation_Project",
+    "demo": "https://drive.google.com/file/d/1DngkC6-vmdStnIrJnTwNPgyraGmIlJ0B/view",
+    "featured": true,
+    "gradient": "from-cyan-500 to-blue-500"
+  },
+  {
+    "id": "nnunet-medical-imaging",
+    "title": "nnU-Net Medical Imaging",
+    "subtitle": "Deep Learning Research",
+    "description": "Trained nnU-Net model for automatic aortic valve recognition and segmentation, achieving an excellent 0.84 Dice Score. A research project in medical imaging.",
+    "tags": ["Python", "PyTorch", "nnU-Net", "Medical Imaging", "Deep Learning"],
+    "github": "https://colab.research.google.com/drive/1_NBkqZRDBQelIKf2Mn561T7nbTZPwFDn?usp=sharing",
+    "featured": true,
+    "gradient": "from-purple-500 to-pink-500"
+  },
+  {
+    "id": "chess-information-portal",
+    "title": "Chess Information Portal",
+    "subtitle": "Web Application",
+    "description": "A chess information website providing chess-related knowledge and resources.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "demo": "https://2023-chess-information.netlify.app/",
+    "gradient": "from-green-500 to-emerald-500"
+  },
+  {
+    "id": "japan-traveling-guide",
+    "title": "Japan Traveling Guide",
+    "subtitle": "Web Application",
+    "description": "A Japan travel information website with travel guides and tips.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "demo": "https://japan-traveling-2023.netlify.app/",
+    "gradient": "from-red-500 to-orange-500"
+  },
+  {
+    "id": "gpa-calculator",
+    "title": "GPA Calculator",
+    "subtitle": "Utility Tool",
+    "description": "A GPA calculator tool for students to easily calculate semester grades.",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "demo": "https://gpa-calculator-2023.netlify.app/",
+    "gradient": "from-yellow-500 to-amber-500"
+  },
+  {
+    "id": "snake-game",
+    "title": "Snake Game",
+    "subtitle": "Browser Game",
+    "description": "A web-based classic Snake game built with pure JavaScript.",
+    "tags": ["HTML", "Canvas", "JavaScript"],
+    "demo": "https://snakegame-2023.netlify.app/",
+    "gradient": "from-lime-500 to-green-500"
+  },
+  {
+    "id": "breakout-clone",
+    "title": "Breakout Clone",
+    "subtitle": "Browser Game",
+    "description": "A web-based remake of the classic Breakout arcade game.",
+    "tags": ["HTML", "Canvas", "JavaScript"],
+    "demo": "https://breakout-clone-game.netlify.app/",
+    "gradient": "from-indigo-500 to-purple-500"
+  },
+  {
+    "id": "full-stack-web-app",
+    "title": "Full-Stack Web App",
+    "subtitle": "MERN Stack Application",
+    "description": "A complete full-stack web application demonstrating full-stack development skills.",
+    "tags": ["MongoDB", "Express", "React", "Node.js"],
+    "demo": "https://frontend-2w5w.onrender.com/",
+    "featured": true,
+    "gradient": "from-teal-500 to-cyan-500"
+  },
+  {
+    "id": "mega-tic-tac-toe",
+    "title": "Mega Tic-Tac-Toe",
+    "subtitle": "C++ Console Game",
+    "description": "A strategic 3x3 grid game where each cell is another 3x3 Tic-Tac-Toe board. Win small boards to claim positions in the big grid. First to connect a line on the big grid wins!",
+    "tags": ["C++", "Console", "Game Development", "Algorithm"],
+    "github": "https://github.com/StudentInTW/CPlusPlus/blob/main/Project3.c%2B%2B",
+    "gradient": "from-blue-500 to-indigo-500"
+  }
+]
