@@ -1,5 +1,16 @@
 [
   {
+    "id": "firstglance",
+    "title": "FirstGlance 🏆",
+    "subtitle": "ASUS UGen AI League 2026 Champion · Edge AI",
+    "description": "Edge AI that alerts nurses when a baby's nose and mouth stay hidden on crib cameras.",
+    "tags": ["Edge AI", "Hailo-10H", "Computer Vision", "Quantization", "Python"],
+    "github": "https://github.com/StudentInTW/Baby-Groot",
+    "featured": true,
+    "status": "ongoing",
+    "gradient": "from-pink-500 to-rose-400"
+  },
+  {
     "id": "conditional-ddpm",
     "title": "Conditional DDPM Image Generation",
     "subtitle": "Diffusion Models",
@@ -27,15 +38,6 @@
     "tags": ["PyTorch", "UNet", "ResNet34", "Semantic Segmentation", "Computer Vision"],
     "github": "https://github.com/StudentInTW/u-net-and-ResNet34-for-animal-recognition",
     "gradient": "from-teal-500 to-cyan-500"
-  },
-  {
-    "id": "infant-monitoring",
-    "title": "Infant Monitoring System",
-    "subtitle": "AI for Postpartum Care Centers",
-    "description": "An AI-assisted monitoring system that helps postpartum care center staff keep track of newborns and flag abnormal situations early.",
-    "tags": ["AI", "Healthcare", "Monitoring System"],
-    "status": "ongoing",
-    "gradient": "from-pink-500 to-rose-400"
   },
   {
     "id": "semiconductor-ai",
