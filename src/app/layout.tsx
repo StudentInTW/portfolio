@@ -1,27 +1,36 @@
 import type { Metadata } from "next";
-import { Outfit, Fira_Code } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const serif = Source_Serif_4({
+  variable: "--font-source-serif",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "600"],
 });
 
-const firaCode = Fira_Code({
-  variable: "--font-fira-code",
+const sans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
+const mono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+});
+
+const description =
+  "M.S. student in Electrical Engineering at National Cheng Kung University, building computer-vision systems for edge hardware. Champion, ASUS UGen AI League 2026.";
+
 export const metadata: Metadata = {
-  title: "Shih Peng Tseng | Full-Stack & ML Developer",
-  description: "Full-Stack Developer & Machine Learning Engineer. Building innovative solutions with modern web technologies and AI.",
-  keywords: ["Full-Stack Developer", "Machine Learning", "React", "Next.js", "Python", "Taiwan"],
+  title: "Shih Peng Tseng · Edge AI & Computer Vision",
+  description,
+  keywords: ["Edge AI", "Computer Vision", "Machine Learning", "NCKU", "Taiwan"],
   authors: [{ name: "Shih Peng Tseng" }],
   openGraph: {
-    title: "Shih Peng Tseng | Full-Stack & ML Developer",
-    description: "Full-Stack Developer & Machine Learning Engineer passionate about building innovative solutions.",
+    title: "Shih Peng Tseng · Edge AI & Computer Vision",
+    description,
     type: "website",
   },
 };
@@ -32,11 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${outfit.variable} ${firaCode.variable} font-sans antialiased`}>
-        <div className="noise-overlay" />
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+    >
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

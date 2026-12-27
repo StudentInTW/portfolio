@@ -1,10 +1,17 @@
 [
   {
-    "title": "iSTAR Summer Internship Project Competition - 1st Place 🏆",
+    "title": "Champion, ASUS UGen AI League 2026 (Battlefield Lightning)",
+    "issuer": "ASUS, co-organized by Intel and Hailo",
+    "date": "2026/12/19",
+    "type": "achievement",
+    "description": "1st of 10 finalist teams with FirstGlance, an edge-AI airway watch for postpartum nurseries (4-person team, technical lead).",
+    "files": [{ "label": "Award photo", "src": "/certificates/asus-ugen-champion.jpg" }]
+  },
+  {
+    "title": "iSTAR Summer Internship Project Competition - 1st Place",
     "issuer": "Institute for Information Industry (III)",
     "date": "2026/8/31",
     "type": "achievement",
-    "color": "orange",
     "description": "\"AI Team Leader\" on Duty: Process Anomaly Detection System for a Vietnam Plant (internship Jul–Aug 2026)",
     "files": [
       { "label": "Award", "src": "/certificates/istar-first-place.jpg" },
@@ -12,11 +19,10 @@
     ]
   },
   {
-    "title": "NYCU DreamHack Startup Challenge - 1st Place 🏆",
+    "title": "NYCU DreamHack Startup Challenge - 1st Place",
     "issuer": "National Yang Ming Chiao Tung University",
     "date": "2026/1/18",
     "type": "achievement",
-    "color": "rose",
     "description": "2026 NYCU DreamHack Startup Challenge Winner (team of 4)",
     "files": [
       { "label": "1st Place", "src": "/certificates/dreamhack-first-place.jpg" },
@@ -28,7 +34,6 @@
     "issuer": "ETS",
     "date": "2023/8/27",
     "type": "language",
-    "color": "cyan",
     "description": "English Proficiency Certification",
     "files": [{ "label": "Certificate", "src": "/certificates/toeic.png" }]
   },
@@ -37,7 +42,6 @@
     "issuer": "Udemy - Wilson Ren",
     "date": "2023",
     "type": "course",
-    "color": "purple",
     "description": "Complete Full-Stack Development Course Certification",
     "files": [{ "label": "Certificate", "src": "/certificates/udemy-fullstack.png" }]
   },
@@ -46,7 +50,6 @@
     "issuer": "NVIDIA Deep Learning Institute",
     "date": "2021/8/20",
     "type": "certification",
-    "color": "green",
     "description": "Deep Learning Core Technology Certification",
     "files": [{ "label": "Certificate", "src": "/certificates/nvidia-dli.png" }]
   },
@@ -55,16 +58,14 @@
     "issuer": "Ministry of Economic Affairs",
     "date": "2021",
     "type": "course",
-    "color": "blue",
     "description": "Online Course Completion Digital Certificate",
     "files": [{ "label": "Certificate", "src": "/certificates/moea-ai.png" }]
   },
   {
-    "title": "Yunlin Innovation & Entrepreneurship Camp - 1st Place 🏆",
+    "title": "Yunlin Innovation & Entrepreneurship Camp - 1st Place",
     "issuer": "Yunlin County Government",
     "date": "2025",
     "type": "achievement",
-    "color": "yellow",
     "description": "Corporate Challenge Pitch Competition Winner",
     "files": [{ "label": "Certificate", "src": "/certificates/yunlin-first-place.png" }]
   },
@@ -73,7 +74,6 @@
     "issuer": "NCKU - Prof. Cheng-Te Li",
     "date": "2024",
     "type": "achievement",
-    "color": "pink",
     "description": "A General Model for Binary Classification",
     "files": [{ "label": "Certificate", "src": "/certificates/ncku-ds.png" }]
   }

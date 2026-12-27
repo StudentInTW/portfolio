@@ -1,30 +1,29 @@
 import {
   Navbar,
   Hero,
-  About,
+  Experience,
   Projects,
+  Awards,
   Skills,
-  Certificates,
   Contact,
   Footer,
 } from "@/components";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#0a0a0f]">
+    <>
       <Navbar />
-      <Hero />
-      <div className="section-divider" />
-      <About />
-      <div className="section-divider" />
-      <Projects />
-      <div className="section-divider" />
-      <Skills />
-      <div className="section-divider" />
-      <Certificates />
-      <div className="section-divider" />
-      <Contact />
-      <Footer />
-      </main>
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
+        <main>
+          <Hero />
+          <Experience />
+          <Projects />
+          <Awards />
+          <Skills />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 }
