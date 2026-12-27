@@ -1,14 +1,16 @@
 [
   {
     "id": "firstglance",
-    "title": "FirstGlance 🏆",
-    "subtitle": "ASUS UGen AI League 2026 Champion · Edge AI",
-    "description": "Edge AI that alerts nurses when a baby's nose and mouth stay hidden on crib cameras.",
-    "tags": ["Edge AI", "Hailo-10H", "Computer Vision", "Quantization", "Python"],
+    "title": "FirstGlance",
+    "subtitle": "Edge-AI airway watch for postpartum nurseries",
+    "award": "Champion, ASUS UGen AI League 2026",
+    "image": "/projects/firstglance-final.jpg",
+    "imageCaption": "With my team at the ASUS UGen AI League final, December 2026.",
+    "description": "Technical lead of a 4-person team. The system reads a nursery's existing crib cameras on an ASUS UGen300 (Hailo-10H NPU) and silently alerts nurses when a baby's nose and mouth stay hidden for 3 seconds. On held-out doll videos it catches 34/34 dangers (keypoint baseline: 11/34) with 7/45 false alerts; one host ran 18 cribs at 1 FPS each for 8 hours (two runs) with no restart.",
+    "tags": ["Python", "Hailo-10H NPU", "Quantization-aware training", "Pose estimation"],
     "github": "https://github.com/StudentInTW/Baby-Groot",
     "featured": true,
-    "status": "ongoing",
-    "gradient": "from-pink-500 to-rose-400"
+    "status": "ongoing"
   },
   {
     "id": "conditional-ddpm",
@@ -17,8 +19,7 @@
     "description": "Diffusion model built from scratch that generates multi-object scenes from labels, reaching 90.5% accuracy with classifier-free guidance.",
     "tags": ["PyTorch", "DDPM", "Classifier-Free Guidance", "U-Net", "Generative Models"],
     "github": "https://github.com/StudentInTW/Conditional-DDPM-for-Multi-Object-Image-Generation",
-    "featured": true,
-    "gradient": "from-orange-500 to-rose-500"
+    "featured": true
   },
   {
     "id": "dqn-atari-pong",
@@ -27,8 +28,7 @@
     "description": "DQN with Double DQN, PER and 3-step return, trained on raw Atari frames. Averaged 481 on CartPole and 16.4 on Pong over 20 seeds.",
     "tags": ["PyTorch", "DQN", "Double DQN", "PER", "Reinforcement Learning", "Weights & Biases"],
     "github": "https://github.com/StudentInTW/DQN-with-Double-DQN-and-PER-for-Atari-Pong",
-    "featured": true,
-    "gradient": "from-blue-500 to-indigo-500"
+    "featured": true
   },
   {
     "id": "unet-pet-segmentation",
@@ -37,7 +37,7 @@
     "description": "UNet and ResNet34-UNet built without high-level APIs for pet segmentation on Oxford-IIIT Pet, reaching 0.91 Dice on Kaggle.",
     "tags": ["PyTorch", "UNet", "ResNet34", "Semantic Segmentation", "Computer Vision"],
     "github": "https://github.com/StudentInTW/u-net-and-ResNet34-for-animal-recognition",
-    "gradient": "from-teal-500 to-cyan-500"
+    "featured": true
   },
   {
     "id": "semiconductor-ai",
@@ -45,8 +45,7 @@
     "subtitle": "Industrial AI",
     "description": "Bringing AI into semiconductor manufacturing workflows to improve efficiency and decision-making on the production line.",
     "tags": ["AI", "Semiconductor", "Smart Manufacturing"],
-    "status": "ongoing",
-    "gradient": "from-sky-500 to-indigo-500"
+    "status": "ongoing"
   },
   {
     "id": "quantiphy-challenge",
@@ -54,8 +53,7 @@
     "subtitle": "NeurIPS 2026 Competition Track",
     "description": "Building vision-language models that estimate physical quantities such as size, velocity and acceleration directly from video.",
     "tags": ["Vision-Language Models", "Physical Reasoning", "Video Understanding"],
-    "status": "ongoing",
-    "gradient": "from-violet-500 to-fuchsia-500"
+    "status": "ongoing"
   },
   {
     "id": "english-reading-assistant",
@@ -65,8 +63,7 @@
     "tags": ["Chrome API", "Node.js", "Express", "GPT-3.5", "D3.js", "Mermaid.js"],
     "github": "https://github.com/StudentInTW/Graduation_Project",
     "demo": "https://drive.google.com/file/d/1DngkC6-vmdStnIrJnTwNPgyraGmIlJ0B/view",
-    "featured": true,
-    "gradient": "from-cyan-500 to-blue-500"
+    "featured": true
   },
   {
     "id": "nnunet-medical-imaging",
@@ -75,8 +72,7 @@
     "description": "Trained nnU-Net model for automatic aortic valve recognition and segmentation, achieving an excellent 0.84 Dice Score. A research project in medical imaging.",
     "tags": ["Python", "PyTorch", "nnU-Net", "Medical Imaging", "Deep Learning"],
     "github": "https://colab.research.google.com/drive/1_NBkqZRDBQelIKf2Mn561T7nbTZPwFDn?usp=sharing",
-    "featured": true,
-    "gradient": "from-purple-500 to-pink-500"
+    "featured": true
   },
   {
     "id": "chess-information-portal",
@@ -84,8 +80,7 @@
     "subtitle": "Web Application",
     "description": "A chess information website providing chess-related knowledge and resources.",
     "tags": ["HTML", "CSS", "JavaScript"],
-    "demo": "https://2023-chess-information.netlify.app/",
-    "gradient": "from-green-500 to-emerald-500"
+    "demo": "https://2023-chess-information.netlify.app/"
   },
   {
     "id": "japan-traveling-guide",
@@ -93,8 +88,7 @@
     "subtitle": "Web Application",
     "description": "A Japan travel information website with travel guides and tips.",
     "tags": ["HTML", "CSS", "JavaScript"],
-    "demo": "https://japan-traveling-2023.netlify.app/",
-    "gradient": "from-red-500 to-orange-500"
+    "demo": "https://japan-traveling-2023.netlify.app/"
   },
   {
     "id": "gpa-calculator",
@@ -102,8 +96,7 @@
     "subtitle": "Utility Tool",
     "description": "A GPA calculator tool for students to easily calculate semester grades.",
     "tags": ["HTML", "CSS", "JavaScript"],
-    "demo": "https://gpa-calculator-2023.netlify.app/",
-    "gradient": "from-yellow-500 to-amber-500"
+    "demo": "https://gpa-calculator-2023.netlify.app/"
   },
   {
     "id": "snake-game",
@@ -111,8 +104,7 @@
     "subtitle": "Browser Game",
     "description": "A web-based classic Snake game built with pure JavaScript.",
     "tags": ["HTML", "Canvas", "JavaScript"],
-    "demo": "https://snakegame-2023.netlify.app/",
-    "gradient": "from-lime-500 to-green-500"
+    "demo": "https://snakegame-2023.netlify.app/"
   },
   {
     "id": "breakout-clone",
@@ -120,8 +112,7 @@
     "subtitle": "Browser Game",
     "description": "A web-based remake of the classic Breakout arcade game.",
     "tags": ["HTML", "Canvas", "JavaScript"],
-    "demo": "https://breakout-clone-game.netlify.app/",
-    "gradient": "from-indigo-500 to-purple-500"
+    "demo": "https://breakout-clone-game.netlify.app/"
   },
   {
     "id": "full-stack-web-app",
@@ -130,8 +121,7 @@
     "description": "A complete full-stack web application demonstrating full-stack development skills.",
     "tags": ["MongoDB", "Express", "React", "Node.js"],
     "demo": "https://frontend-2w5w.onrender.com/",
-    "featured": true,
-    "gradient": "from-teal-500 to-cyan-500"
+    "featured": true
   },
   {
     "id": "mega-tic-tac-toe",
@@ -139,7 +129,6 @@
     "subtitle": "C++ Console Game",
     "description": "A strategic 3x3 grid game where each cell is another 3x3 Tic-Tac-Toe board. Win small boards to claim positions in the big grid. First to connect a line on the big grid wins!",
     "tags": ["C++", "Console", "Game Development", "Algorithm"],
-    "github": "https://github.com/StudentInTW/CPlusPlus/blob/main/Project3.c%2B%2B",
-    "gradient": "from-blue-500 to-indigo-500"
+    "github": "https://github.com/StudentInTW/CPlusPlus/blob/main/Project3.c%2B%2B"
   }
 ]

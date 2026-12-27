@@ -65,34 +65,27 @@ collections:
                 widget: boolean
                 required: false
                 default: false
+                hint: Featured projects are listed under "Selected projects"
               - name: status
                 label: Status
                 widget: select
                 required: false
-                hint: Pick "Ongoing" to show the Ongoing badge; leave empty for finished projects
+                hint: Pick "Ongoing" to list it under "In progress" (unless it is featured); leave empty for finished projects
                 options:
                   - { label: Ongoing, value: ongoing }
-              # Only gradients already used in projects.json, so Tailwind generates the classes.
-              - name: gradient
-                label: Card color
-                widget: select
-                default: from-cyan-500 to-blue-500
-                options:
-                  - { label: Cyan → Blue, value: from-cyan-500 to-blue-500 }
-                  - { label: Teal → Cyan, value: from-teal-500 to-cyan-500 }
-                  - { label: Sky → Indigo, value: from-sky-500 to-indigo-500 }
-                  - { label: Blue → Indigo, value: from-blue-500 to-indigo-500 }
-                  - { label: Indigo → Purple, value: from-indigo-500 to-purple-500 }
-                  - { label: Violet → Fuchsia, value: from-violet-500 to-fuchsia-500 }
-                  - { label: Purple → Pink, value: from-purple-500 to-pink-500 }
-                  - { label: Pink → Rose, value: from-pink-500 to-rose-400 }
-                  - { label: Orange → Rose, value: from-orange-500 to-rose-500 }
-                  - { label: Red → Orange, value: from-red-500 to-orange-500 }
-                  - { label: Yellow → Amber, value: from-yellow-500 to-amber-500 }
-                  - { label: Lime → Green, value: from-lime-500 to-green-500 }
-                  - { label: Green → Emerald, value: from-green-500 to-emerald-500 }
+              - name: award
+                label: Award
+                widget: string
+                required: false
+                hint: Optional, e.g. Champion, ASUS UGen AI League 2026
+              - name: image
+                label: Photo
+                widget: image
+                required: false
+                hint: Optional. The first project with a photo is shown large at the top of Projects
+              - { name: imageCaption, label: Photo caption, widget: string, required: false }
 
-  # Mirrors the Certificate type in src/components/Certificates.tsx
+  # Mirrors the Certificate type in src/components/Awards.tsx
   - name: certificates
     label: Certificates & Awards
     files:
@@ -115,22 +108,17 @@ collections:
               - name: date
                 label: Date
                 widget: string
-                hint: Shown as typed, e.g. 2026/8/31 or 2025
+                hint: Year/month/day, e.g. 2026/8/31, 2026/8 or 2025. Lists are sorted newest first
               - name: type
                 label: Type
                 widget: select
                 default: achievement
+                hint: Achievement / Award goes under Awards; the other types under Certifications
                 options:
                   - { label: Achievement / Award, value: achievement }
                   - { label: Certification, value: certification }
                   - { label: Course, value: course }
                   - { label: Language, value: language }
-              # Keys of colorClasses in Certificates.tsx
-              - name: color
-                label: Color
-                widget: select
-                default: cyan
-                options: [cyan, purple, green, blue, yellow, pink, orange, rose]
               - { name: description, label: Description, widget: text }
               - name: files
                 label: Images
