@@ -120,11 +120,17 @@ collections:
                   - { label: Course, value: course }
                   - { label: Language, value: language }
               - { name: description, label: Description, widget: text }
+              - name: photo
+                label: Award photo
+                widget: image
+                required: false
+                hint: Optional, e.g. the team on stage. Shown as a thumbnail next to the entry
               - name: files
                 label: Images
                 label_singular: Image
                 widget: list
-                min: 1
+                required: false
+                hint: Scans of the certificate or award. Can be empty if there is an award photo
                 summary: "{{label}}"
                 fields:
                   - { name: label, label: Label, widget: string, default: Certificate }
