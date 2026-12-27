@@ -40,22 +40,6 @@
     "featured": true
   },
   {
-    "id": "semiconductor-ai",
-    "title": "AI Adoption in Semiconductor Manufacturing",
-    "subtitle": "Industrial AI",
-    "description": "Bringing AI into semiconductor manufacturing workflows to improve efficiency and decision-making on the production line.",
-    "tags": ["AI", "Semiconductor", "Smart Manufacturing"],
-    "status": "ongoing"
-  },
-  {
-    "id": "quantiphy-challenge",
-    "title": "QuantiPhy Challenge",
-    "subtitle": "NeurIPS 2026 Competition Track",
-    "description": "Building vision-language models that estimate physical quantities such as size, velocity and acceleration directly from video.",
-    "tags": ["Vision-Language Models", "Physical Reasoning", "Video Understanding"],
-    "status": "ongoing"
-  },
-  {
     "id": "english-reading-assistant",
     "title": "English Reading Assistant",
     "subtitle": "Chrome Extension + LLM",
